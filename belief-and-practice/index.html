@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Belief in Practice — Interview Study</title>
+<style>
+  :root{color-scheme:light;--ink:#211830;--purple:#412767;--violet:#e9dffc;--paper:#faf8ff;--line:#d9d0e5;--muted:#605669;--green:#deeee5}
+  *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+  .wrap{width:min(1100px,calc(100% - 2.5rem));margin:auto}
+  header{background:var(--purple);color:white;padding:2rem 0 3rem;border-bottom:.45rem solid #c0a5eb}
+  .kicker{text-transform:uppercase;letter-spacing:.15em;font-size:.875rem;font-weight:750;margin:0}
+  header .kicker{color:#e9dffc}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,serif;font-weight:normal}
+  h1{font-size:clamp(3rem,9vw,6rem);line-height:1;margin:.85rem 0 1.1rem;letter-spacing:-.055em}
+  header p:last-child{font-size:1.15rem;max-width:42rem;margin:0;color:#f3ebff}
+  main{padding:2rem 0 3rem}h2{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin-bottom:.65rem}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .intro article,.evidence article{padding:1.15rem 1.25rem;border-radius:.85rem}
+  .a{background:var(--violet)}.b{background:var(--green)}
+  h3{font-size:1.03rem;margin:.45rem 0 .35rem}
+  article p:last-child,.finding p:last-child{margin-bottom:0}
+  .badge{display:inline-block;border:1px solid currentColor;border-radius:100px;padding:.12rem .6rem;font-size:.875rem;font-weight:700}
+  .explore{margin-top:2.4rem}.hint,.meta,footer{color:var(--muted)}.meta{font-size:.875rem;font-weight:650}
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+  button{font:inherit;font-size:.9rem;cursor:pointer;background:white;color:var(--ink);border:1px solid #9c8bab;border-radius:100px;padding:.48rem .8rem}
+  button:hover{background:var(--violet)}button[aria-pressed="true"]{background:var(--purple);color:white;border-color:var(--purple)}
+  :focus-visible{outline:3px solid #794b9d;outline-offset:3px}
+  .theme{padding:1.1rem;background:white;border:1px solid var(--line);border-radius:1rem;margin:1rem 0}
+  .theme h3{font-size:1.22rem;margin:0 0 .7rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .theme h3 .badge{color:var(--purple)}.evidence .meta{margin-bottom:.35rem}
+  .finding{margin-top:2rem;padding:1.4rem;border-left:.35rem solid #9270c1;background:#eee7f8;border-radius:0 .9rem .9rem 0}
+  .participant{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+  .participant article{flex:1}
+  .read-interview{align-self:flex-start;padding:0;border:0;background:none;color:var(--purple);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;border-radius:.15rem;text-align:left}
+  .read-interview:hover{background:none;color:var(--ink)}
+  .interview{width:min(48rem,calc(100% - 2rem));max-height:85vh;padding:0 clamp(1rem,4vw,2rem) 1.5rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:1rem;overscroll-behavior:contain}
+  .interview::backdrop{background:#211830b3}
+  .interview form{position:sticky;top:0;display:flex;justify-content:flex-end;background:var(--paper);padding:.7rem 0}
+  .interview li{margin-bottom:1rem}.interview li p{margin:.3rem 0 0}
+  body:has(.interview[open]){overflow:hidden}
+  footer{border-top:1px solid var(--line);padding:1rem 0 2rem;font-size:.875rem}
+  @media(max-width:620px){.pair{grid-template-columns:1fr}.wrap{width:calc(100% - 1.5rem)}header{padding-bottom:2rem}}
+  @media print{header{background:white;color:var(--ink);padding:0 0 1rem}header .kicker,header p:last-child{color:var(--ink)}.filters,.status{display:none}.theme{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Research seminar / Qualitative interviews</p>
+    <h1>Belief in Practice</h1>
+    <p>How do religious beliefs and practices shape and sustain each other in people’s everyday lives?</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="pair intro" aria-label="Participant backgrounds">
+    <div class="participant">
+      <article class="a"><span class="badge">Participant A</span><h3>Temple visits &amp; festivals</h3><p>She joins family temple visits and follows Chinese festival customs without identifying as strongly religious.</p></article>
+      <button class="read-interview" type="button" data-interview="participant-a-interview" aria-haspopup="dialog" aria-controls="participant-a-interview">Read Participant A’s full interview</button>
+    </div>
+    <div class="participant">
+      <article class="b"><span class="badge">Participant B</span><h3>Food practices &amp; family</h3><p>She grew up in a Hui Muslim family and distinguishes the household’s food practices from her personal choices.</p></article>
+      <button class="read-interview" type="button" data-interview="participant-b-interview" aria-haspopup="dialog" aria-controls="participant-b-interview">Read Participant B’s full interview</button>
+    </div>
+  </section>
+  <section class="explore" aria-labelledby="explore-title">
+    <h2 id="explore-title">Explore the themes</h2>
+    <p class="hint">Select a code to compare the two accounts. Question numbers refer to the interview guide; the evidence is paraphrased.</p>
+    <div id="filters" class="filters" role="group" aria-label="Filter by theme"></div>
+    <p id="status" class="meta status" role="status"></p>
+    <div id="themes"></div>
+    <noscript><p>Enable JavaScript to use the theme explorer. The comparative finding is available below.</p></noscript>
+  </section>
+  <section class="finding" aria-labelledby="finding-title">
+    <h2 id="finding-title">What the comparison shows</h2>
+    <p><strong>Family can sustain a practice even when personal belief is not the main reason for doing it.</strong> For A, the presence of family changes what a temple visit means. For B, the social setting also changes what she does: her food choices at home differ from her choices with friends. Neither practice, on its own, tells us how the participant identifies religiously.</p>
+  </section>
+</main>
+  <dialog class="interview" id="participant-a-interview" aria-labelledby="transcript-title">
+    <form method="dialog"><button autofocus>Close</button></form>
+    <h2 id="transcript-title">Participant A (American Born Chinese)</h2>
+    <p class="meta">Full interview and analysis from the supplied screenshots</p>
+    <p>She grew up in a Chinese family that regularly visits temples to burn incense, bow, and pray. Her family also follows customs associated with traditional Chinese festivals. Although some of these practices may be connected to Taoism, Buddhism, or Chinese folk religion, she does not know much about their specific doctrines. For her, these practices are more closely connected to family, culture, and tradition than to a clearly defined religious belief.</p>
+    <ol>
+      <li><strong>How would you describe your religious or spiritual background?</strong><p>I grew up in a Chinese family that sometimes visits temples and follows traditional customs. However, I would not describe myself as strongly religious. My family’s practices may be connected to Buddhism, Taoism, and Chinese folk traditions, but I do not know very much about their specific teachings.</p></li>
+      <li><strong>What role does religion or spirituality play in your everyday life?</strong><p>Religion does not play a major role in my daily routine. It becomes more visible during traditional festivals, family gatherings, or when my family visits a temple. For me, it is connected more closely to family and culture than to studying religious doctrine.</p></li>
+      <li><strong>Can you describe a meaningful practice that you regularly participate in?</strong><p>I sometimes visit temples with my family, where we burn incense, bow, and pray for health, safety, or good luck. During Chinese festivals, we also follow certain customs, such as preparing particular foods or remembering our ancestors.</p></li>
+      <li><strong>What motivates you to continue this practice?</strong><p>My main motivation is my family. These practices are something we do together, and participating shows respect for older family members. They also give me a feeling of connection to Chinese culture and family history.</p></li>
+      <li><strong>Do your beliefs motivate this practice?</strong><p>Only partly. I may believe that these practices can express hope, gratitude, and respect, but I do not have a detailed understanding of Taoist or Buddhist beliefs. I participate mainly because the practice feels familiar and meaningful.</p></li>
+      <li><strong>Does participating in this practice affect your beliefs?</strong><p>It does not necessarily make me more religious, but it makes me more aware of spirituality and tradition. Visiting a temple creates a quiet moment in which I can think about my family, my wishes, and things that I cannot completely control.</p></li>
+      <li><strong>Have you continued a practice even when uncertain about the belief behind it? Are there any practices you continue mainly because they connect you with family, culture, or memory?</strong><p>Yes. I often do not fully understand the religious meaning behind a ritual, but I still participate because my family does it. The practice connects me to childhood memories, traditional festivals, and time spent with my family.</p></li>
+      <li><strong>Would the practice have the same meaning if you did it alone rather than with your family or community?</strong><p>Probably not. If I visited a temple alone, it might become a more personal experience, but it would lose part of its family meaning. Practicing with my family is important because the experience is shared.</p></li>
+      <li><strong>Have your beliefs or practices changed over time?</strong><p>When I was younger, I simply followed my family without thinking about it. As I became older, I started questioning what these practices mean and whether I personally believe in them. I still participate, but I now understand them more as cultural and family traditions.</p></li>
+      <li><strong>What do people often misunderstand about the relationship between belief and practice?</strong><p>People may assume that participating in a religious practice means that someone has strong religious beliefs or understands the religion very well. In my experience, people can continue a practice because of family, memory, culture, or respect, even when they are uncertain about its religious meaning.</p></li>
+    </ol>
+    <h3>Interview Analysis</h3>
+    <p>Participant A’s responses suggest that religious practice can remain meaningful even without strong doctrinal knowledge or a clearly defined religious identity. Although she visits temples and follows customs connected to Chinese festivals, she does not consider herself highly religious and knows relatively little about Taoist or Buddhist teachings. Her participation is motivated mainly by family relationships, cultural tradition, childhood memories, and respect for older relatives. This shows that practice does not always result directly from personal belief. Instead, participating in rituals may preserve a sense of continuity and belonging. Temple visits do not necessarily make her more committed to a particular religion, but they create opportunities for reflection, hope, and connection with her family. Her experience also complicates the separation between religious and cultural practice, since the same activity can express spirituality, family respect, and cultural identity at the same time.</p>
+  </dialog>
+  <dialog class="interview" id="participant-b-interview" aria-labelledby="transcript-b-title">
+    <form method="dialog"><button autofocus>Close</button></form>
+    <h2 id="transcript-b-title">Participant B (Hui Muslim from Henan)</h2>
+    <p class="meta">Interview and analysis from the earlier supplied interview screenshot</p>
+    <p>The second participant is a Hui woman from Henan. Her parents identify as Muslim, and her mother believes that she has belonged to Islam since birth because she was born into a Muslim family. However, she believes that religion should be an individual choice. At home, she respects her family’s rules and does not eat pork, but when she goes out with friends, she sometimes eats pork and drinks alcohol. Although pork and alcohol are generally prohibited in Islam, her choices show a difference between her family’s religious expectations, her Hui cultural identity, and her personal beliefs and practices.</p>
+    <ol>
+      <li><strong>How would you describe your religious or spiritual background?</strong><p>I grew up in a Hui family in Henan. My parents identify as Muslim, and my mother believes that I was born into Islam because I was born into a Muslim family. However, I personally believe that religion should be an individual choice rather than something decided entirely at birth.</p></li>
+      <li><strong>What role does religion or spirituality play in your everyday life?</strong><p>Religion is more present in my family life than in my private life. When I am at home, I follow certain family rules and respect my parents’ religious identity. When I am outside with friends, I make more of my own decisions.</p></li>
+      <li><strong>Can you describe a meaningful practice that you regularly participate in?</strong><p>Religion is more present in my family life than in my private life. When I am at home, I follow certain family rules and respect my parents’ religious identity. When I am outside with friends, I make more of my own decisions.</p></li>
+      <li><strong>What motivates you to continue this practice?</strong><p>At home, I avoid pork mainly out of respect for my parents and family. It is also part of the environment in which I grew up. Following the rule helps maintain a comfortable relationship with my family.</p></li>
+      <li><strong>Do your beliefs motivate this practice?</strong><p>Not entirely. My behavior at home is influenced more by family expectations than by my personal religious beliefs. I understand why the rule is important to my family, even though I do not always make the same choice outside the home.</p></li>
+      <li><strong>Does participating in this practice affect your beliefs?</strong><p>Following the rule reminds me that being Hui and growing up in a Muslim family are parts of my identity. However, it does not necessarily make me personally more religious. Instead, it makes me think about the difference between religious identity, family membership, and personal belief.</p></li>
+      <li><strong>Have you continued a practice even when uncertain about the belief behind it? Are there any practices you continue mainly because they connect you with family, culture, or memory?</strong><p>Yes. I do not eat pork at home, even though I sometimes eat it when I am outside with friends. I also drink alcohol, although I know that both pork and alcohol are generally prohibited in Islam. Following the rule at home connects me to my family, but outside the home I make choices based on my own beliefs.</p></li>
+      <li><strong>Would the practice have the same meaning if you did it alone rather than with your family or community?</strong><p>No. If I were alone, avoiding pork would feel more like an individual religious decision. At home, it is mainly connected to respecting my parents and participating in the family’s way of life.</p></li>
+      <li><strong>Have your beliefs or practices changed over time?</strong><p>When I was younger, I accepted my family’s religious identity without questioning it. As I grew older, I began to think that religion should be a personal decision. I now separate being part of a Hui family from following every Islamic rule in my own life.</p></li>
+      <li><strong>What do people often misunderstand about the relationship between belief and practice?</strong><p>People often assume that religious identity, personal belief, and behavior must always match. They may think that someone either follows every rule or is not religious at all. My experience shows that a person can respect family traditions and identify with a community while making different personal choices in other situations.</p></li>
+    </ol>
+    <h3>Interview Analysis</h3>
+    <p>Participant B’s responses reveal a more visible tension between inherited religious identity, family expectations, and personal choice. She grew up in a Hui Muslim family and is considered Muslim by her mother, but she believes that religion should be chosen by the individual. Her behavior changes depending on the social context: she avoids pork at home to respect her family, but may eat pork or drink alcohol when she is outside with friends. Therefore, her religious practice is not consistent across every part of her life. This does not necessarily mean that her family identity has disappeared. Instead, she negotiates between belonging to a Hui Muslim family and making independent decisions. Her experience demonstrates that belief and practice do not always develop together. A person may continue a religious rule because it supports family relationships, while privately disagreeing with the belief or authority behind it.</p>
+  </dialog>
+<footer><div class="wrap">Working analysis of two accounts. Verify paraphrases against interview records before sharing. These cases do not represent entire communities.</div></footer>
+<script>
+  for (const button of document.querySelectorAll("[data-interview]")) {
+    const interview = document.getElementById(button.dataset.interview);
+    button.addEventListener("click", () => {
+      interview.showModal();
+      interview.scrollTop = 0;
+    });
+    interview.addEventListener("close", () => button.focus({ preventScroll: true }));
+  }
+  // Each entry: code, label, A question(s), A paraphrase, B question(s), B paraphrase.
+  const themes = [
+    ["FAM","Family & respect","Q4, Q8","Temple visits are a shared family activity. Participating shows respect for elders; going alone would change the experience.","Q4, Q8","She avoids pork at home out of respect for her parents. Doing so alone would feel more like an individual decision."],
+    ["HAB","Habit & upbringing","Q5, Q9","She grew up following family customs and still finds them familiar and meaningful.","Q4","Avoiding pork was part of the household routine she grew up with."],
+    ["MEM","Cultural memory","Q4, Q7","Temple visits and festival customs connect her to childhood memories, family history, and Chinese culture.","No clear evidence","She describes her upbringing but does not connect the food rule to a specific memory."],
+    ["BEL","Belief & knowledge","Q1, Q5, Q7","She takes part without knowing much about the teachings behind the rituals. She connects the practices to hope, gratitude, and respect.","Q1, Q5","She sees religion as a personal choice. Family expectations have more influence on her food choices at home than personal religious belief."],
+    ["REF","Reflection & comfort","Q6","Temple visits give her a quiet space to reflect without necessarily making her feel more religious.","No clear evidence of personal comfort","She describes keeping family relationships comfortable (Q4), which fits Family & respect."],
+    ["EXP","Expectations & choice","Q4","She describes participating as a way to show respect, not as something she is required to do.","Q1, Q5, Q7","Her mother treats religious membership as inherited, while she views it as a choice. Her household practice differs from her choices with friends."],
+    ["CTX","Social context","Q2, Q8","Religion is more visible during festivals, gatherings, and temple visits. A solo visit would carry less of its family meaning.","Q2, Q7, Q8","Her choices vary between meals at home and meals with friends. Avoiding pork alone would have a different meaning for her."],
+    ["ID","Identity & belonging","Q4, Q7, Q9","The practices connect her to family and Chinese cultural traditions without requiring a clear religious label.","Q6, Q9","The household practice reminds her of her Hui background, which she distinguishes from her personal religious beliefs."],
+    ["CHG","Change over time","Q9","She once followed family customs without thinking much about them. She still takes part, but now describes them more as cultural and family traditions.","Q9","She came to distinguish the religious identity she grew up with from the religious choices she makes for herself."]
+  ];
+
+  const filterArea = document.querySelector("#filters");
+  const output = document.querySelector("#themes");
+  const status = document.querySelector("#status");
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function render(code) {
+    const visible = code === "all" ? themes : themes.filter(theme => theme[0] === code);
+    output.replaceChildren();
+    for (const [id, label, aRef, aText, bRef, bText] of visible) {
+      const section = element("section", "theme");
+      const title = element("h3");
+      title.append(element("span", "badge", id), document.createTextNode(label));
+      const pair = element("div", "pair evidence");
+      for (const [person, style, reference, copy] of [["A","a",aRef,aText],["B","b",bRef,bText]]) {
+        const card = element("article", style);
+        card.append(element("p", "meta", "Participant " + person + " · " + reference), element("p", "", copy));
+        pair.append(card);
+      }
+      section.append(title, pair);
+      output.append(section);
+    }
+    for (const button of filterArea.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.code === code));
+    }
+    status.textContent = "Showing " + visible.length + " of " + themes.length + " themes";
+  }
+
+  for (const [code, label] of [["all", "All themes"], ...themes]) {
+    const button = element("button", "", label);
+    button.type = "button";
+    button.dataset.code = code;
+    button.setAttribute("aria-controls", "themes");
+    button.addEventListener("click", () => render(code));
+    filterArea.append(button);
+  }
+  render("all");
+</script>
+</body>
+</html>
