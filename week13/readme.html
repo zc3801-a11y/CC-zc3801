@@ -35,16 +35,20 @@
 </head>
 
 <body>
-    <h1>Week 11 & 12 Data Visualization</h1>
-    <p>After checking the weather forecast, I noticed that the temperature I experienced did not always match the number shown on the screen. Even when the forecast predicted a moderate temperature, I sometimes felt unexpectedly cold or warm because of other weather conditions such as wind and humidity. This made me interested in the gap between measured temperature and perceived temperature, so I created a data visualization about temperature differences. I used daily weather data from New York City during October 2026, including average air temperature, average apparent temperature, humidity, maximum wind speed, and precipitation. Each day is represented by two connected circles. The blue circle represents the actual temperature, while the orange circle represents the feels-like temperature. The size of each circle is based on its temperature value, and the distance between the circles represents the difference between the two temperatures. Blue connections show that the weather feels colder, while orange connections show that it feels warmer. When the viewer moves the mouse over a day, the project displays more information about that date, including the temperature difference, humidity, wind speed, and precipitation. I wanted to show that weather is not only an objective measurement, but also a physical experience influenced by other environmental conditions.</p>
+    <h1>Week 13 Working with Model</h1>
+    <p>The Weather Feels Different builds on my visualization of Brooklyn’s October 2026 weather. I started this project because the temperature in a forecast doesn’t always match how it feels when I step outside. After Melody suggested adding filters for days that felt warmer or colder than the measured temperature, I wanted to try using gestures that people already associate with feeling warm or cold.
+
+I recorded webcam examples in Teachable Machine for three poses: opening my arms, crossing my arms and holding my shoulders, and standing with my arms relaxed. After training and exporting the pose classifier, I connected it to my p5.js sketch so that the model and the checkboxes could control the same filters.
+
+To interact, click Start Camera and step back until both arms are visible. Open your arms to show days that felt warmer, or hug your shoulders to show days that felt colder. When you relax your arms, the current filter stays on so you can use the mouse to explore the results. Hover over a date to compare its measured and feels-like temperatures, and click Show All to return to the full month. You can also use the checkboxes to filter the dates manually.</p>
     <p><a href="index.html" target="_blank">Link to sketch</a></p>
 
    <h2>Resources</h2>
    <ul>
-    <li><a href="https://open-meteo.com/en/docs/historical-weather-api?start_date=2026-10-01&end_date=2026-10-31&hourly=&daily=temperature_2m_mean,apparent_temperature_mean,precipitation_sum,wind_speed_10m_max,relative_humidity_2m_mean&timezone=America%2FNew_York" target="_blank">Open-Meteo Historical Weather API</a></li>
-    <li><a href="https://p5js.org/reference/p5/loadTable/" target="_blank">p5.js loadTable()</a></li>
-    <li><a href="https://idmp5.github.io/creative-coding/data/" target="_blank">IDM: Loading Data</a></li>
-    <li><a href="https://docs.google.com/document/d/1xpCkKEDmZv6QD6SyWJRzm6IlX6yG84ZoYRUsLU6e82A/edit?tab=t.0#heading=h.zahhgq7mqtpu" target="_blank">Melody's notes</a></li>
+    <li><a href="https://teachablemachine.withgoogle.com/" target="_blank">Teachable Machine - collect pose examples, train my classifier, and export the model.</a></li>
+    <li><a href="https://github.com/googlecreativelab/teachablemachine-community/blob/master/libraries/pose/README.md" target="_blank">Teachable Machine Pose Library - load my trained model and classify poses from the webcam</a></li>
+    <li><a href="https://p5js.org/reference/p5/loadTable/" target="_blank">p5.js loadTable() - read the Brooklyn weather data from a CSV file</a></li>
+    <li><a href="https://p5js.org/reference/p5/map/" target="_blank">p5.js map() - turn temperatures into circle sizes and temperature differences into the distance between the circles</a></li>
     
    </ul>
 
