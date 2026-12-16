@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="sketch.js"></script>
+  <title>Final Project: The Weather Feels Different</title> <!--Update your title here-->
+  <!--Add style to your code within the style tag <style></style>
+  Read the W3Schools CSS Intro for more: https://www.w3schools.com/css/css_intro.asp 
+  -->
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2em;
+      /*padding: 1em;*/
+      color: #000000;
+      background-color: #f0f0f0;
+    }
+
+    a {
+      color: rgb(0,0,255);
+    }
+
+    a:hover {
+      text-decoration: dashed;
+    }
+
+    h1 {
+      /* Insert your own style here */
+    }
+
+    h2 {
+      /* Insert your own style here */
+    }
+  </style>
+</head>
+
+<body>
+     <h2>Description</h2>
+
+    <p>
+      <em>The Weather Feels Different</em> is an interactive visualization of
+      Brooklyn’s daily weather in October 2026. I started this project because
+      the temperature I see in a forecast sometimes feels different once I step
+      outside. I wanted to ask how differently two days can feel when their
+      measured temperatures are similar.
+    </p>
+
+    <p>
+      Each date is represented by two circles. The blue circle shows the
+      measured temperature, and the orange circle shows the feels-like
+      temperature. Their sizes represent the temperature values, and the
+      distance between them represents the difference. The final version adds
+      two ways to filter the dates, along with wind and rain animations that
+      respond to the weather data for the day under the cursor.
+    </p>
+
+    <p><a href="Sketch index.html" target="_blank">Process Version</a></p>
+    <p><a href="index.html" target="_blank">Final Version</a></p>
+
+     <h3>How to Interact</h3>
+
+    <ul>
+      <li>
+        Click <strong>Start Camera</strong> and step back until both arms are
+        visible. Open your arms to show days that felt warmer than the measured
+        temperature, or hug your shoulders to show days that felt colder.
+        Lowering your arms keeps the current filter.
+      </li>
+      <li>
+        You can also select <strong>Feels Colder</strong> or
+        <strong>Feels Warmer</strong> directly. Click <strong>Show All</strong>
+        to return to the full month.
+      </li>
+      <li>
+        Hover over a date to see its temperatures, humidity, maximum wind speed,
+        and precipitation. Wind lines move faster on days with a higher maximum
+        wind speed, and more raindrops appear on days with more precipitation.
+      </li>
+    </ul>
+
+    <h2>Research and Sketching</h2>
+
+    <p>
+      I revisited my <strong>Week 11 Data Visualization</strong> assignment.
+      In that version, viewers could hover over one date at a time to see how
+      the measured and feels-like temperatures compared. Melody suggested adding checkboxes so viewers could find all
+      the dates that felt warmer or colder and other classmates suggested that adding some animations. That gave me a way to extend the
+      project while keeping the original two-circle design.
+      <a href="https://zc3801-a11y.github.io/CC-zc3801/week11/index.html"
+         target="_blank" rel="noopener">Week 11 sketch</a>
+         <img src="./media/1.png" height="500px" alt="This the alt description of this image. This is a picture of a cat."></img>
+    </p>
+
+    <p>
+      For my <strong>12/9 prototype</strong>, I used the Working with Models
+      assignment to try controlling those filters with body language.
+      I recorded webcam examples of opening my arms, hugging my shoulders,
+      and standing with my arms relaxed. I trained and exported a pose
+      classifier in Teachable Machine, then connected its predictions to the
+      same filters as the checkboxes. I chose the shoulder hug because it is a
+      movement I make when I feel cold, and opening my arms gave me a clearly
+      different pose for the warmer filter. Based on the round-table feedback, I made the text of instructions larger and placed it next to the Show All button so viewers can see it before turning on the camera.
+      <img src="./media/2.png" height="500px" alt="This the alt description of this image. This is a picture of a cat."></img>
+    </p>
+
+    <p>
+      At that stage, I still needed to make sure the pose controls worked
+      alongside the manual filters and decide how to visualize wind. My first
+      plan was to place a few moving lines inside the detail panel. I wanted
+      their speed to respond to the selected date’s wind data, and I needed
+      to find an animation size that people could notice while still reading
+      the chart.
+    </p>
+
+    <figure>
+      <img src="./media/3.png" height="500px" alt="This the alt description of this image. This is a picture of a cat."></img>
+    </figure>
+
+    <p>
+      Final Version
+    </p>
+
+    <figure>
+      <img src="./media/4.png" height="500px" alt="This the alt description of this image. This is a picture of a cat."></img>
+    </figure>
+
+    <h2>Final Thoughts</h2>
+
+    <p>
+      <strong>Progress over the last week.</strong> I moved the weather
+      animation from the small detail box into the chart background because
+      the first version was easy to miss. I added falling rain lines and made
+      the two circles for the selected date sway together on windy days.
+      Moving both circles together preserves the distance that represents
+      the temperature difference. I also enlarged the gesture instructions
+      and placed them next to <strong>Show All</strong>, where viewers can see
+      them before turning on the camera.
+    </p>
+
+    <p>
+      <strong>Challenges.</strong> While adding rain, I ran into a bug where
+      the wind lines appeared but the title, circles, and detail panel
+      disappeared. The rain code referred to variable names that had not been
+      defined, so the drawing stopped before it reached the chart. I traced
+      the issue through the drawing order, fixed the variable names, and
+      checked the different weather conditions separately. This helped me
+      understand why a bug in one animation can affect everything drawn
+      after it.
+    </p>
+
+    <p>
+      <strong>Future directions.</strong> I would like to add a way to pin
+      two dates with similar measured temperatures and compare them side
+      by side. That would let viewers see how different those days felt
+      and compare their wind, humidity, and precipitation without having to
+      move back and forth between them.
+    </p>
+
+   <h2>Resources</h2>
+   <ul>
+    <li><a href="https://teachablemachine.withgoogle.com/" target="_blank">Teachable Machine - collect pose examples, train my classifier, and export the model.</a></li>
+    <li><a href="https://github.com/googlecreativelab/teachablemachine-community/blob/master/libraries/pose/README.md" target="_blank">Teachable Machine Pose Library - load my trained model and classify poses from the webcam</a></li>
+    <li><a href="https://p5js.org/reference/p5/loadTable/" target="_blank">p5.js loadTable() - read the Brooklyn weather data from a CSV file</a></li>
+    <li><a href="https://p5js.org/reference/p5/map/" target="_blank">p5.js map() - turn temperatures into circle sizes and temperature differences into the distance between the circles</a></li>
+    
+   </ul>
+
+    <!--Replace with your own image-->
+    <!--You can limit the size of your displayed image using "height" or "width" -->
+   
+</body>
+</html>
