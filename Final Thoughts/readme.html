@@ -80,56 +80,63 @@
 
     <h2>Research and Sketching</h2>
 
+    <p><strong>Version 1 Week 11 Data Visualization</strong></p>
     <p>
-      I revisited my <strong>Week 11 Data Visualization</strong> assignment.
-      In that version, viewers could hover over one date at a time to see how
-      the measured and feels-like temperatures compared. Melody suggested adding checkboxes so viewers could find all
-      the dates that felt warmer or colder and other classmates suggested that adding some animations. That gave me a way to extend the
-      project while keeping the original two-circle design.
+      I revisited and updated my Week 11 Data Visualization assignment, 
+      which compared the measured and feels-like temperatures in Brooklyn in October 2026. 
+      Each date had two circles. The blue circle showed the measured temperature, 
+      and the orange circle showed the feels-like temperature. 
+      Viewers could hover over one date at a time to compare the two temperatures and see more details in the panel below. 
+      Melody suggested adding checkboxes so viewers could see all the days that felt warmer or colder at once. 
+      My classmates also suggested adding animation. These suggestions gave me two ways to build on the original two-circle design.
       <a href="https://zc3801-a11y.github.io/CC-zc3801/week11/index.html"
-         target="_blank" rel="noopener">Week 11 sketch</a>
-         <img src="./media/1.png" height="500px" alt="This the alt description of this image. This is a picture of a cat."></img>
+         target="_blank" rel="noopener">Week 11 Data Visualization</a>
     </p>
+        
+    <img src="./media/1.png" height="500px" alt="Week 11 data visualization."></img>
 
+    <p><strong>Version 2 Teachable Machine</strong></p>
     <p>
-      For my <strong>12/9 prototype</strong>, I used the Working with Models
-      assignment to try controlling those filters with body language.
-      I recorded webcam examples of opening my arms, hugging my shoulders,
-      and standing with my arms relaxed. I trained and exported a pose
-      classifier in Teachable Machine, then connected its predictions to the
-      same filters as the checkboxes. I chose the shoulder hug because it is a
-      movement I make when I feel cold, and opening my arms gave me a clearly
-      different pose for the warmer filter. Based on the round-table feedback, I made the text of instructions larger and placed it next to the Show All button so viewers can see it before turning on the camera.
-      <img src="./media/2.png" height="500px" alt="This the alt description of this image. This is a picture of a cat."></img>
-    </p>
+      For my next steps, based on Melody's feedback, I added the Feels Warmer and Feels Colder checkboxes 
+      and used my Working with Models/Teachable Machine assignment to try controlling the same filters with body language.
+      I recorded webcam examples of opening my arms, hugging my shoulders, and standing with my arms relaxed. 
+      Then I trained and exported a pose classifier in Teachable Machine and connected its predictions to the checkboxes. 
+      I chose the shoulder hug because it is something I naturally do when I feel cold. Opening my arms gave me a clearly different pose for the warmer filter. 
+      Relaxing my arms kept the current selection so I could keep exploring the dates.
+      <a href="https://zc3801-a11y.github.io/CC-zc3801/week13/index.html" target="_blank">Teachable Machine</a>
+     </p>
 
-     <p><a href="https://zc3801-a11y.github.io/CC-zc3801/week13/index.html" target="_blank">Teachable Machine</a></p>
-
-
-    <p>
-      At that stage, I still needed to make sure the pose controls worked
-      alongside the manual filters and decide how to visualize wind. My first
-      plan was to place a few moving lines inside the detail panel. I wanted
-      their speed to respond to the selected date’s wind data, and I needed
-      to find an animation size that people could notice while still reading
-      the chart.
-    </p>
-
-    <figure>
-      <img src="./media/3.png" height="500px" alt="This the alt description of this image. This is a picture of a cat."></img>
-    </figure>
-
-    <p><a href="https://zc3801-a11y.github.io/CC-zc3801/Final%20Sketch/index.html" target="_blank">Final Sketch</a></p>
+      <img src="./media/2.png" height="500px" alt="Teachable Machine."></img>
     
+
+    <p><strong>Version 3 12/9 Sketch Wind Animation Test</strong></p>
     <p>
-      Final Version
+      Following my classmates’ feedback, I added a few short moving lines inside the detail panel. 
+      When viewers hovered over a date, the lines moved at a speed based on that day’s maximum wind speed. 
+      I put the animation near the weather numbers so viewers could see the wind speed as a value and as movement in the same place. 
+      This was a small test of how I could turn one number from the dataset into motion. 
+      The lines were easy to miss inside the panel, especially while looking at the circles above, 
+      so I decided to give the animation more space in the next version.
+      <a href="https://zc3801-a11y.github.io/CC-zc3801/Final%20Sketch/index.html" target="_blank">Final 12/9 Sketch</a>
     </p>
 
-    <figure>
-      <img src="./media/4.png" height="500px" alt="This the alt description of this image. This is a picture of a cat."></img>
-    </figure>
+      <img src="./media/3.png" height="500px" alt="12/9 Sketch Wind Animation Test"></img>
+   
+    
+    <p><strong>Final Version</strong></p>
+    <p>
+      I kept the pose controls and manual filters connected and moved the weather animation into the chart background. 
+      When viewers hover over a date, days with a higher maximum wind speed show faster-moving wind lines, and days with more precipitation show more raindrops. 
+      The rain also slants more on windier days. I made the two temperature circles for the selected date sway side to side together. 
+      On windier days, they sway farther at the same rhythm. Moving both circles by the same amount preserves the distance between them, 
+      so viewers can still read the temperature difference as the circles move.
+     <a href="https://zc3801-a11y.github.io/CC-zc3801/Final%20Version/index.html" target="_blank">Final Version</a>
+     </p>
 
-    <p><a href="https://zc3801-a11y.github.io/CC-zc3801/Final%20Version/index.html" target="_blank">Final Version</a></p>
+      <img src="./media/4.png" height="500px" alt="Final Version"></img>
+   
+
+    
 
     <h2>Final Thoughts</h2>
 
@@ -163,12 +170,28 @@
       move back and forth between them.
     </p>
 
+    <p>
+      <strong>LLM Acknowledgement</strong> In Week 11, the preview for index.html 
+      stayed on the loading screen. LLM helped me check how the sketch was reading the CSV. 
+      The original Open-Meteo export included location and time information above the weather table, 
+      so loadTable() was reading the wrong row as the header. I cleaned up the file 
+      so it started with column names such as date, actual_temp_c, and feels_like_c.
+      Later, while working on the rain animation, 
+      I defined the number of raindrops as rainCount but used dropCount in the loop. 
+     LLM helped me spot the mismatch, which stopped the chart from drawing when I hovered over a rainy day. 
+     These two issues helped me understand how the format of the input data 
+     and the order in which the sketch draws each element can affect what appears on screen.
+    </p>
+
    <h2>Resources</h2>
    <ul>
+    <li><a href="https://open-meteo.com/en/docs/historical-weather-api?start_date=2026-10-01&end_date=2026-10-31&hourly=&daily=temperature_2m_mean,apparent_temperature_mean,precipitation_sum,wind_speed_10m_max,relative_humidity_2m_mean&timezone=America%2FNew_York" target="_blank">Week 11 - Open-Meteo Historical Weather API</a></li>
     <li><a href="https://teachablemachine.withgoogle.com/" target="_blank">Teachable Machine - collect pose examples, train my classifier, and export the model.</a></li>
     <li><a href="https://github.com/googlecreativelab/teachablemachine-community/blob/master/libraries/pose/README.md" target="_blank">Teachable Machine Pose Library - load my trained model and classify poses from the webcam</a></li>
     <li><a href="https://p5js.org/reference/p5/loadTable/" target="_blank">p5.js loadTable() - read the Brooklyn weather data from a CSV file</a></li>
     <li><a href="https://p5js.org/reference/p5/map/" target="_blank">p5.js map() - turn temperatures into circle sizes and temperature differences into the distance between the circles</a></li>
+    <li><a href="https://p5js.org/reference/p5/frameCount/" target="_blank">p5.js frameCount - Weather Animation, to move the wind lines and raindrops.</a></li>
+    <li><a href="https://p5js.org/reference/p5/sin/" target="_blank">p5.js sin() - Weather Animation, to make the selected temperature circles sway together.</a></li>
     
    </ul>
 
